@@ -1,0 +1,54 @@
+﻿@* //Ho tên : Phan Tuấn Anh *@
+@* // MSSV :2122110381 *@
+@* //Ngày làm : 16/05/2026 *@
+
+@model List<CMS.Data.Entities.User>
+
+@{
+    ViewData["Title"] = "Quản lý thành viên";
+}
+
+<div class="d-flex justify-content-between align-items-center my-4">
+    <h2 class="fw-bold">QUẢN LÝ THÀNH VIÊN</h2>
+    <a href="#" class="btn btn-success">+ Thêm thành viên mới</a>
+</div>
+
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Tên Đăng Nhập</th>
+            <th>Họ Và Tên</th>
+            <th>Quyền Hạn</th>
+            <th>Thao Tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td><strong>@user.Username</strong></td>
+                <td>@user.FullName</td>
+                <td>
+                    @if (user.Role == "Administrator")
+                    {
+                        <span class="badge bg-danger">Administrator</span>
+                    }
+                    else if (user.Role == "Editor")
+                    {
+                        <span class="badge bg-primary">Editor</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Author</span>
+                    }
+                </td>
+                <td>
+                    <a href="#" class="btn btn-warning btn-sm">Sửa</a>
+                    <a href="#" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

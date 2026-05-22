@@ -1,0 +1,30 @@
+﻿@* Ho tên : Phan Tuấn Anh *@
+@* MSSV :2122110381 *@
+@* Ngày làm : 16/05/2026 *@
+@model IEnumerable<CMS.Data.Entities.Customer>
+
+<h2>Danh sách Khách hàng</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.FullName</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Address</td>
+            </tr>S
+        }
+    </tbody>
+</table>
