@@ -1,0 +1,43 @@
+﻿@* Ho tên : Phan Tuấn Anh *@
+@* MSSV :2122110381 *@
+@* Ngày làm : 16/05/2026 *@
+@model IEnumerable<CMS.Data.Entities.Order>
+
+<h2>Danh sách Đơn hàng</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ngày đặt hàng</th>
+            <th>Mã khách hàng</th>
+            <th>Trạng thái</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
+                <td>@item.CustomerId</td>
+                <td>
+                    @if (item.Status == 0)
+                    {
+                        <span style="color:orange">Chờ duyệt</span>
+                    }
+                    else if (item.Status == 1)
+                    {
+                        <span style="color:blue">Đang giao</span>
+                    }
+                    else
+                    {
+                        <span style="color:green">Đã xong</span>
+                    }
+                </td>
+                <td>@item.Notes</td>
+            </tr>
+        }
+    </tbody>
+</table>
