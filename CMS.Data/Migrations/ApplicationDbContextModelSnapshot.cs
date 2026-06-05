@@ -45,15 +45,21 @@ namespace CMS.Data.Migrations
 
             modelBuilder.Entity("CMS.Data.Entities.CategoryProduct", b =>
                 {
-                    b.Property<int>("CategoryId")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.HasKey("CategoryId", "ProductId");
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasIndex("ProductId");
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
 
                     b.ToTable("CategoriesProducts");
                 });
@@ -236,23 +242,19 @@ namespace CMS.Data.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("CMS.Data.Entities.CategoryProduct", b =>
+            modelBuilder.Entity("CategoryProductProduct", b =>
                 {
-                    b.HasOne("CMS.Data.Entities.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<int>("CategoryProductsId")
+                        .HasColumnType("int");
 
-                    b.HasOne("CMS.Data.Entities.Product", "Product")
-                        .WithMany("CategoryProducts")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<int>("ProductsId")
+                        .HasColumnType("int");
 
-                    b.Navigation("Category");
+                    b.HasKey("CategoryProductsId", "ProductsId");
 
-                    b.Navigation("Product");
+                    b.HasIndex("ProductsId");
+
+                    b.ToTable("CategoryProductProduct");
                 });
 
             modelBuilder.Entity("CMS.Data.Entities.Order", b =>
@@ -296,6 +298,21 @@ namespace CMS.Data.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("CategoryProductProduct", b =>
+                {
+                    b.HasOne("CMS.Data.Entities.CategoryProduct", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryProductsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CMS.Data.Entities.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("CMS.Data.Entities.Category", b =>
                 {
                     b.Navigation("Posts");
@@ -309,11 +326,6 @@ namespace CMS.Data.Migrations
             modelBuilder.Entity("CMS.Data.Entities.Order", b =>
                 {
                     b.Navigation("OrderDetails");
-                });
-
-            modelBuilder.Entity("CMS.Data.Entities.Product", b =>
-                {
-                    b.Navigation("CategoryProducts");
                 });
 #pragma warning restore 612, 618
         }

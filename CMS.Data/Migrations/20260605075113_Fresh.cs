@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CMS.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class Fresh : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -23,6 +23,20 @@ namespace CMS.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Categories", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CategoriesProducts",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CategoriesProducts", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -121,24 +135,24 @@ namespace CMS.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CategoriesProducts",
+                name: "CategoryProductProduct",
                 columns: table => new
                 {
-                    CategoryId = table.Column<int>(type: "int", nullable: false),
-                    ProductId = table.Column<int>(type: "int", nullable: false)
+                    CategoryProductsId = table.Column<int>(type: "int", nullable: false),
+                    ProductsId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CategoriesProducts", x => new { x.CategoryId, x.ProductId });
+                    table.PrimaryKey("PK_CategoryProductProduct", x => new { x.CategoryProductsId, x.ProductsId });
                     table.ForeignKey(
-                        name: "FK_CategoriesProducts_Categories_CategoryId",
-                        column: x => x.CategoryId,
-                        principalTable: "Categories",
+                        name: "FK_CategoryProductProduct_CategoriesProducts_CategoryProductsId",
+                        column: x => x.CategoryProductsId,
+                        principalTable: "CategoriesProducts",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_CategoriesProducts_Products_ProductId",
-                        column: x => x.ProductId,
+                        name: "FK_CategoryProductProduct_Products_ProductsId",
+                        column: x => x.ProductsId,
                         principalTable: "Products",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -173,9 +187,9 @@ namespace CMS.Data.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_CategoriesProducts_ProductId",
-                table: "CategoriesProducts",
-                column: "ProductId");
+                name: "IX_CategoryProductProduct_ProductsId",
+                table: "CategoryProductProduct",
+                column: "ProductsId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_OrderDetails_OrderId",
@@ -202,7 +216,7 @@ namespace CMS.Data.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "CategoriesProducts");
+                name: "CategoryProductProduct");
 
             migrationBuilder.DropTable(
                 name: "OrderDetails");
@@ -212,6 +226,9 @@ namespace CMS.Data.Migrations
 
             migrationBuilder.DropTable(
                 name: "Users");
+
+            migrationBuilder.DropTable(
+                name: "CategoriesProducts");
 
             migrationBuilder.DropTable(
                 name: "Orders");

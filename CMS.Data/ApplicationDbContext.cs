@@ -6,7 +6,6 @@ namespace CMS.Data
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options) { }
-
         public DbSet<Category> Categories { get; set; }
         public DbSet<Post> Posts { get; set; }
         public DbSet<User> Users { get; set; }
@@ -17,12 +16,5 @@ namespace CMS.Data
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public object User { get; set; }
         public object Categorys { get; set; }
-
-        // ↓ THÊM VÀO ĐÂY ↓
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<CategoryProduct>()
-                .HasKey(cp => new { cp.CategoryId, cp.ProductId });
-        }
     }
 }

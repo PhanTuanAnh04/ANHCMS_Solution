@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CMS.Backend.Controllers
 {
-    // ✅ Sửa thành:
     public class CategoryProductController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -15,10 +14,53 @@ namespace CMS.Backend.Controllers
         {
             _context = context;
         }
+
         public IActionResult Index()
         {
-            var list = _context.Products.ToList();
+            var list = _context.CategoriesProducts.ToList();
             return View(list);
+        }
+
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        public IActionResult Create(CategoryProduct model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.CategoriesProducts.Add(model);
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View(model);
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var item = _context.CategoriesProducts.Find(id);
+            if (item == null) return NotFound();
+            return View(item);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(CategoryProduct model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.CategoriesProducts.Update(model);
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View(model);
+        }
+
+        public IActionResult Delete(int id)
+        {
+            var item = _context.CategoriesProducts.Find(id);
+            if (item == null) return NotFound();
+            _context.CategoriesProducts.Remove(item);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
         }
     }
 }

@@ -2,7 +2,9 @@
 // MSSV :2122110381
 //Ngày làm : 16/05/2026
 using CMS.Data;
+using CMS.Data.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers
 {
@@ -10,16 +12,68 @@ namespace CMS.Backend.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Hàm Index: Hiển thị danh sách đơn hàng
         public OrdersController(ApplicationDbContext context)
         {
             _context = context;
         }
 
+        // Danh sách đơn hàng kèm tên khách hàng
         public IActionResult Index()
         {
-            var orders = _context.Orders.ToList(); // Lấy tất cả đơn hàng
+            var orders = _context.Orders
+                .Include(o => o.Customer)
+                .ToList();
             return View(orders);
+        }
+
+        // Chi tiết đơn hàng
+        public IActionResult Details(int id)
+        {
+            var order = _context.Orders
+                .Include(o => o.Customer)
+                .Include(o => o.OrderDetails)
+                    .ThenInclude(od => od.Product)  // ← Thêm dòng này
+                .FirstOrDefault(o => o.Id == id);
+            if (order == null) return NotFound();
+            return View(order);
+        }
+
+        // Form sửa
+        public IActionResult Edit(int id)
+        {
+            var order = _context.Orders.Find(id);
+            if (order == null) return NotFound();
+            return View(order);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Order model)
+        {
+            ModelState.Remove("Customer");
+            ModelState.Remove("OrderDetails");
+            if (ModelState.IsValid)
+            {
+                var existing = _context.Orders.Find(model.Id);
+                if (existing == null) return NotFound();
+
+                existing.OrderDate = model.OrderDate;
+                existing.Status = model.Status;
+                existing.Notes = model.Notes;
+
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View(model);
+        }
+
+        // Xóa
+        public IActionResult Delete(int id)
+        {
+            var order = _context.Orders.Find(id);
+            if (order == null) return NotFound();
+            _context.Orders.Remove(order);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
         }
     }
 }

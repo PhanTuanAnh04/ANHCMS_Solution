@@ -1,0 +1,39 @@
+﻿@model CMS.Data.Entities.Product
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+<h2>SỬA SẢN PHẨM</h2>
+<div style="max-width:500px">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input asp-for="Id" type="hidden" />
+        <div class="mb-3">
+            <label>Tên sản phẩm</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label>Mô tả</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Giá</label>
+            <input asp-for="Price" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label>Số lượng</label>
+            <input asp-for="StockQuantity" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label>Hình ảnh hiện tại</label><br />
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" style="width:80px; height:80px; object-fit:cover; border-radius:6px;" class="mb-2" />
+            }
+            <input type="file" name="imageFile" class="form-control" accept="image/*" />
+            <small class="text-muted">Để trống nếu không muốn đổi ảnh</small>
+            <input asp-for="ImageUrl" type="hidden" />
+        </div>
+        <button type="submit" class="btn btn-warning">Cập nhật</button>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>

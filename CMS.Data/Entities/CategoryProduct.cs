@@ -1,16 +1,19 @@
-﻿//Ho tên : Phan Tuấn Anh
-// MSSV :2122110381
-//Ngày làm : 16/05/2026
-using System.ComponentModel.DataAnnotations.Schema;
-
+﻿using System.ComponentModel.DataAnnotations;
 namespace CMS.Data.Entities
 {
+
     public class CategoryProduct
     {
-        public int CategoryId { get; set; }
-        public virtual Category? Category { get; set; }
+        [Key]
+        public int Id { get; set; }
 
-        public int ProductId { get; set; }
-        public virtual Product? Product { get; set; }
+        [Required(ErrorMessage = "Tên danh mục không được để trống")]
+        [StringLength(100)]
+        public string Name { get; set; }
+
+        public string? Description { get; set; }
+
+        // Quan hệ: Một danh mục có nhiều sản phẩm
+        public virtual ICollection<Product>? Products { get; set; }
     }
 }

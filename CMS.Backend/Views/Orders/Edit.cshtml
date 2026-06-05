@@ -1,0 +1,28 @@
+﻿@model CMS.Data.Entities.Order
+
+<h2>Sửa Đơn hàng</h2>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="CustomerId" type="hidden" />
+
+    <div class="mb-3">
+        <label>Ngày đặt</label>
+        <input asp-for="OrderDate" class="form-control" type="date" />
+    </div>
+    <div class="mb-3">
+        <label>Trạng thái</label>
+        <select asp-for="Status" class="form-control">
+            <option value="0">Chờ duyệt</option>
+            <option value="1">Đang giao</option>
+            <option value="2">Đã xong</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Ghi chú</label>
+        <input asp-for="Notes" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cập nhật</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>
