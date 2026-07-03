@@ -2,50 +2,50 @@
     ViewData["Title"] = "Bảng điều khiển";
 }
 
-<h4 class="mb-4">📊 Bảng điều khiển</h4>
+<h4 class="mb-4 fw-bold text-dark">💻 Bảng điều khiển - AnhTech Store</h4>
 
 <!-- Hàng 1: Thống kê -->
 <div class="row g-3">
     <div class="col-md-3">
-        <div class="card border-0 shadow-sm rounded-3" style="border-left: 5px solid #0d6efd !important;">
-            <div class="card-body d-flex align-items-center gap-3">
-                <div style="font-size:2.5rem;">📝</div>
+        <div class="card border-0 shadow-sm rounded-4" style="border-left: 5px solid #0d6efd !important; background: linear-gradient(135deg, #f0f4ff, #ffffff);">
+            <div class="card-body d-flex align-items-center gap-3 py-4">
+                <div style="font-size:2.8rem; background:#e8f0fe; border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center;">📝</div>
                 <div>
-                    <div class="text-muted" style="font-size:13px;">Tổng bài viết</div>
-                    <h3 class="mb-0 fw-bold text-primary">@ViewBag.TotalPosts</h3>
+                    <div class="text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:1px;">Tổng bài viết</div>
+                    <h2 class="mb-0 fw-bold text-primary">@ViewBag.TotalPosts</h2>
                 </div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-0 shadow-sm rounded-3" style="border-left: 5px solid #198754 !important;">
-            <div class="card-body d-flex align-items-center gap-3">
-                <div style="font-size:2.5rem;">🛍️</div>
+        <div class="card border-0 shadow-sm rounded-4" style="border-left: 5px solid #198754 !important; background: linear-gradient(135deg, #f0fff4, #ffffff);">
+            <div class="card-body d-flex align-items-center gap-3 py-4">
+                <div style="font-size:2.8rem; background:#d1fae5; border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center;">🖥️</div>
                 <div>
-                    <div class="text-muted" style="font-size:13px;">Tổng sản phẩm</div>
-                    <h3 class="mb-0 fw-bold text-success">@ViewBag.TotalProducts</h3>
+                    <div class="text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:1px;">Tổng sản phẩm</div>
+                    <h2 class="mb-0 fw-bold text-success">@ViewBag.TotalProducts</h2>
                 </div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-0 shadow-sm rounded-3" style="border-left: 5px solid #ffc107 !important;">
-            <div class="card-body d-flex align-items-center gap-3">
-                <div style="font-size:2.5rem;">👥</div>
+        <div class="card border-0 shadow-sm rounded-4" style="border-left: 5px solid #ffc107 !important; background: linear-gradient(135deg, #fffdf0, #ffffff);">
+            <div class="card-body d-flex align-items-center gap-3 py-4">
+                <div style="font-size:2.8rem; background:#fef9c3; border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center;">👥</div>
                 <div>
-                    <div class="text-muted" style="font-size:13px;">Tổng khách hàng</div>
-                    <h3 class="mb-0 fw-bold text-warning">@ViewBag.TotalCustomers</h3>
+                    <div class="text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:1px;">Tổng khách hàng</div>
+                    <h2 class="mb-0 fw-bold text-warning">@ViewBag.TotalCustomers</h2>
                 </div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-0 shadow-sm rounded-3" style="border-left: 5px solid #dc3545 !important;">
-            <div class="card-body d-flex align-items-center gap-3">
-                <div style="font-size:2.5rem;">📦</div>
+        <div class="card border-0 shadow-sm rounded-4" style="border-left: 5px solid #dc3545 !important; background: linear-gradient(135deg, #fff0f0, #ffffff);">
+            <div class="card-body d-flex align-items-center gap-3 py-4">
+                <div style="font-size:2.8rem; background:#fee2e2; border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center;">📦</div>
                 <div>
-                    <div class="text-muted" style="font-size:13px;">Tổng đơn hàng</div>
-                    <h3 class="mb-0 fw-bold text-danger">@ViewBag.TotalOrders</h3>
+                    <div class="text-muted" style="font-size:12px; text-transform:uppercase; letter-spacing:1px;">Tổng đơn hàng</div>
+                    <h2 class="mb-0 fw-bold text-danger">@ViewBag.TotalOrders</h2>
                 </div>
             </div>
         </div>
@@ -55,15 +55,16 @@
 <!-- Hàng 2: Bài viết mới + Sản phẩm mới -->
 <div class="row g-3 mt-2">
     <div class="col-md-6">
-        <div class="card border-0 shadow-sm rounded-3">
-            <div class="card-header bg-white fw-bold border-0 pt-3">
-                📝 Bài viết mới nhất
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white fw-bold border-0 pt-3 pb-0 d-flex align-items-center gap-2">
+                <span style="background:#e8f0fe; padding:6px 10px; border-radius:8px;">📝</span>
+                <span>Bài viết mới nhất</span>
             </div>
             <div class="card-body p-0">
                 <table class="table table-hover mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th>Tiêu đề</th>
+                            <th class="ps-3">Tiêu đề</th>
                             <th>Ngày đăng</th>
                         </tr>
                     </thead>
@@ -71,8 +72,8 @@
                         @foreach (var post in ViewBag.LatestPosts)
                         {
                             <tr>
-                                <td>@post.Title</td>
-                                <td>@post.CreatedDate.ToString("dd/MM/yyyy")</td>
+                                <td class="ps-3">@post.Title</td>
+                                <td><span class="badge bg-light text-dark">@post.CreatedDate.ToString("dd/MM/yyyy")</span></td>
                             </tr>
                         }
                     </tbody>
@@ -81,15 +82,16 @@
         </div>
     </div>
     <div class="col-md-6">
-        <div class="card border-0 shadow-sm rounded-3">
-            <div class="card-header bg-white fw-bold border-0 pt-3">
-                🛍️ Sản phẩm mới nhất
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white fw-bold border-0 pt-3 pb-0 d-flex align-items-center gap-2">
+                <span style="background:#d1fae5; padding:6px 10px; border-radius:8px;">🖥️</span>
+                <span>Sản phẩm mới nhất</span>
             </div>
             <div class="card-body p-0">
                 <table class="table table-hover mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th>Tên sản phẩm</th>
+                            <th class="ps-3">Tên sản phẩm</th>
                             <th>Giá</th>
                             <th>Tồn kho</th>
                         </tr>
@@ -98,9 +100,9 @@
                         @foreach (var product in ViewBag.LatestProducts)
                         {
                             <tr>
-                                <td>@product.Name</td>
-                                <td>@product.Price.ToString("N0") đ</td>
-                                <td>@product.StockQuantity</td>
+                                <td class="ps-3">@product.Name</td>
+                                <td class="text-danger fw-bold">@product.Price.ToString("N0") đ</td>
+                                <td><span class="badge bg-success">@product.StockQuantity</span></td>
                             </tr>
                         }
                     </tbody>
@@ -112,16 +114,17 @@
 
 <!-- Hàng 3: Đơn hàng mới nhất -->
 <div class="row g-3 mt-2">
-    <div class="col-md-12">
-        <div class="card border-0 shadow-sm rounded-3">
-            <div class="card-header bg-white fw-bold border-0 pt-3">
-                📦 Đơn hàng mới nhất
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white fw-bold border-0 pt-3 pb-0 d-flex align-items-center gap-2">
+                <span style="background:#fee2e2; padding:6px 10px; border-radius:8px;">📦</span>
+                <span>Đơn hàng mới nhất</span>
             </div>
             <div class="card-body p-0">
                 <table class="table table-hover mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th>#</th>
+                            <th class="ps-3">#</th>
                             <th>Ngày đặt</th>
                             <th>Trạng thái</th>
                             <th>Ghi chú</th>
@@ -131,7 +134,7 @@
                         @if (ViewBag.LatestOrders.Count == 0)
                         {
                             <tr>
-                                <td colspan="4" class="text-center text-muted">Chưa có đơn hàng nào</td>
+                                <td colspan="4" class="text-center text-muted py-4">Chưa có đơn hàng nào</td>
                             </tr>
                         }
                         else
@@ -139,23 +142,23 @@
                             @foreach (var order in ViewBag.LatestOrders)
                             {
                                 <tr>
-                                    <td>#@order.Id</td>
+                                    <td class="ps-3 fw-bold">#@order.Id</td>
                                     <td>@order.OrderDate.ToString("dd/MM/yyyy")</td>
                                     <td>
                                         @if (order.Status == 0)
                                         {
-                                            <span class="badge bg-warning">Chờ duyệt</span>
+                                            <span class="badge bg-warning text-dark">⏳ Chờ duyệt</span>
                                         }
                                         else if (order.Status == 1)
                                         {
-                                            <span class="badge bg-primary">Đang giao</span>
+                                            <span class="badge bg-primary">🚚 Đang giao</span>
                                         }
                                         else
                                         {
-                                            <span class="badge bg-success">Đã xong</span>
+                                            <span class="badge bg-success">✅ Đã xong</span>
                                         }
                                     </td>
-                                    <td>@order.Notes</td>
+                                    <td class="text-muted">@order.Notes</td>
                                 </tr>
                             }
                         }

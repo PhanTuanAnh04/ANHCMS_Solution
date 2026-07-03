@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Authorization;
 using CMS.Data.Entities;
 using CMS.Data;
 using Microsoft.EntityFrameworkCore;
-
 namespace CMS.Backend.Controllers
 {
     [Authorize(Roles = "Admin")]
@@ -38,6 +37,8 @@ namespace CMS.Backend.Controllers
                 ModelState.AddModelError("Username", "Tên đăng nhập này đã có người dùng!");
                 return View(model);
             }
+            // Mã hóa mật khẩu bằng BCrypt trước khi lưu
+            model.PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.PasswordHash);
             _context.Users.Add(model);
             _context.SaveChanges();
             return RedirectToAction("Index");
@@ -58,7 +59,8 @@ namespace CMS.Backend.Controllers
             if (existingUser == null) return NotFound();
             if (!string.IsNullOrEmpty(NewPassword))
             {
-                model.PasswordHash = NewPassword;
+                // Mã hóa mật khẩu mới bằng BCrypt trước khi lưu
+                model.PasswordHash = BCrypt.Net.BCrypt.HashPassword(NewPassword);
             }
             else
             {

@@ -1,8 +1,6 @@
-﻿//Ho tên : Phan Tuấn Anh
-// MSSV :2122110381
-//Ngày làm : 16/05/2026
-using CMS.Data;
+﻿using CMS.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers
 {
@@ -10,7 +8,6 @@ namespace CMS.Backend.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Hàm Index: Hiển thị danh sách chi tiết đơn hàng
         public OrderDetailsController(ApplicationDbContext context)
         {
             _context = context;
@@ -18,7 +15,12 @@ namespace CMS.Backend.Controllers
 
         public IActionResult Index()
         {
-            var orderDetails = _context.OrderDetails.ToList(); // Lấy tất cả chi tiết đơn hàng
+            var orderDetails = _context.OrderDetails
+                .Include(x => x.Order)
+                    .ThenInclude(x => x.Customer)
+                .Include(x => x.Product)
+                .ToList();
+
             return View(orderDetails);
         }
     }

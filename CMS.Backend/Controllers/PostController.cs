@@ -15,7 +15,6 @@ namespace CMS.Backend.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Khởi tạo controller với DbContext để kết nối Database
         public PostController(ApplicationDbContext context)
         {
             _context = context;
@@ -52,6 +51,8 @@ namespace CMS.Backend.Controllers
         [HttpPost]
         public IActionResult Create(Post model, IFormFile uploadImage)
         {
+            ModelState.Clear(); // Bỏ qua validation
+
             if (uploadImage != null && uploadImage.Length > 0)
             {
                 string folder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
@@ -64,6 +65,7 @@ namespace CMS.Backend.Controllers
                 }
                 model.ImageUrl = "/uploads/" + fileName;
             }
+
             model.CreatedDate = DateTime.Now;
             _context.Posts.Add(model);
             _context.SaveChanges();
@@ -83,6 +85,8 @@ namespace CMS.Backend.Controllers
         [HttpPost]
         public IActionResult Edit(Post model, IFormFile uploadImage)
         {
+            ModelState.Clear(); // Bỏ qua validation
+
             if (uploadImage != null && uploadImage.Length > 0)
             {
                 string folder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
@@ -103,6 +107,7 @@ namespace CMS.Backend.Controllers
                     model.ImageUrl = oldPost.ImageUrl;
                 }
             }
+
             _context.Posts.Update(model);
             _context.SaveChanges();
             return RedirectToAction("Index");

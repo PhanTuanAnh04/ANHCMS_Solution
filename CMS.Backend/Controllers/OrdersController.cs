@@ -32,25 +32,33 @@ namespace CMS.Backend.Controllers
             var order = _context.Orders
                 .Include(o => o.Customer)
                 .Include(o => o.OrderDetails)
-                    .ThenInclude(od => od.Product)  // ← Thêm dòng này
+                    .ThenInclude(od => od.Product)
                 .FirstOrDefault(o => o.Id == id);
+
             if (order == null) return NotFound();
             return View(order);
         }
 
-        // Form sửa
+        // Form sửa - GET
         public IActionResult Edit(int id)
         {
-            var order = _context.Orders.Find(id);
+            var order = _context.Orders
+                .Include(o => o.Customer)        // ← thêm: load thông tin khách hàng
+                .Include(o => o.OrderDetails)    // ← thêm: load chi tiết đơn hàng
+                    .ThenInclude(od => od.Product) // ← thêm: load sản phẩm
+                .FirstOrDefault(o => o.Id == id); // ← đổi Find() → FirstOrDefault()
+
             if (order == null) return NotFound();
             return View(order);
         }
 
+        // Form sửa - POST
         [HttpPost]
         public IActionResult Edit(Order model)
         {
             ModelState.Remove("Customer");
             ModelState.Remove("OrderDetails");
+
             if (ModelState.IsValid)
             {
                 var existing = _context.Orders.Find(model.Id);
@@ -59,11 +67,19 @@ namespace CMS.Backend.Controllers
                 existing.OrderDate = model.OrderDate;
                 existing.Status = model.Status;
                 existing.Notes = model.Notes;
-
                 _context.SaveChanges();
+
                 return RedirectToAction("Index");
             }
-            return View(model);
+
+            // Nếu lỗi validation, cần load lại Customer và OrderDetails để View hiển thị đúng
+            var order = _context.Orders
+                .Include(o => o.Customer)
+                .Include(o => o.OrderDetails)
+                    .ThenInclude(od => od.Product)
+                .FirstOrDefault(o => o.Id == model.Id);
+
+            return View(order);
         }
 
         // Xóa

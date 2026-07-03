@@ -16,5 +16,20 @@ namespace CMS.Data
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public object User { get; set; }
         public object Categorys { get; set; }
+
+        // ✅ THÊM ĐOẠN NÀY
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<User>().HasData(new User
+            {
+                Id = 1,
+                Username = "admin",
+                PasswordHash = "123456",
+                FullName = "Quản trị viên",
+                Role = "Admin"
+            });
+        }
     }
 }
